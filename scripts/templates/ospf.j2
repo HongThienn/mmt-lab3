@@ -1,0 +1,11 @@
+interface lo
+ ip address {{ loopback }}/32
+exit
+router ospf
+ ospf router-id {{ loopback }}
+ network {{ loopback }}/32 area 0
+ network {{ lan }} area 0
+{% for link in links %}
+ network {{ link }} area 0
+{% endfor %}
+exit
