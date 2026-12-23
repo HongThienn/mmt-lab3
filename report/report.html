@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Báo cáo Đồ án 3 - CSC11004 - Nhóm 1193</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1f2937;
+      font-size: 10.2pt;
+      line-height: 1.5;
+      margin: 0;
+    }
+    h1, h2, h3 {
+      color: #0f2d5e;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+    h2 {
+      border-bottom: 2px solid #0f2d5e;
+      padding-bottom: 4px;
+      font-size: 14pt;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11.2pt;
+      color: #1e4b8f;
+      page-break-after: avoid;
+    }
+    p { margin: 5px 0 8px 0; text-align: justify; }
+    ul { margin: 4px 0 8px 18px; padding: 0; }
+    li { margin-bottom: 3px; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 9pt;
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 9.1pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #0f2d5e;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    th code {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 258mm;
+      text-align: center;
+      padding: 16mm 10mm 10mm 10mm;
+      border: 2px solid #0f2d5e;
+      border-radius: 6px;
+      page-break-after: always;
+    }
+    .cover-school { font-size: 12pt; font-weight: 700; color: #0f2d5e; letter-spacing: 0.4px; }
+    .cover-sub { font-size: 10.5pt; color: #334155; margin-top: 3px; }
+    .cover-title {
+      font-size: 24pt;
+      font-weight: 800;
+      color: #0f2d5e;
+      margin: 18px 0 8px 0;
+      line-height: 1.25;
+    }
+    .cover-course { font-size: 13pt; color: #1e4b8f; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      background: #0f2d5e;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 12pt;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+    .meta-box {
+      text-align: left;
+      width: 90%;
+      margin: 0 auto;
+    }
+    .note {
+      background: #eff6ff;
+      border-left: 4px solid #1d4ed8;
+      padding: 8px 12px;
+      margin: 8px 0 12px 0;
+      font-size: 9.4pt;
+      page-break-inside: avoid;
+    }
+    .fig {
+      text-align: center;
+      margin: 8px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .fig img {
+      max-width: 100%;
+      max-height: 215mm;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .fig-cap {
+      font-size: 8.8pt;
+      color: #475569;
+      font-style: italic;
+      margin-top: 4px;
+    }
+    .page-break { page-break-before: always; }
+    .topo {
+      text-align: center;
+      margin: 8px 0 10px 0;
+      page-break-inside: avoid;
+    }
+    .sig-row td { height: 52px; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== TRANG BÌA ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-school">ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH</div>
+    <div class="cover-school">TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN</div>
+    <div class="cover-sub">Khoa Công nghệ Thông tin</div>
+  </div>
+
+  <div>
+    <div class="cover-course">MÔN HỌC: MẠNG MÁY TÍNH NÂNG CAO (CSC11004)</div>
+    <div class="cover-title">BÁO CÁO ĐỒ ÁN 3<br>TỰ ĐỘNG HÓA MẠNG TRÊN NỀN CONTAINER</div>
+    <div class="badge">Mã nhóm K = 1193 &nbsp;|&nbsp; X = 11 &nbsp;|&nbsp; Y = 93</div>
+    <p style="text-align:center; margin-top:10px; color:#475569; font-size:9.8pt;">
+      Công thức tính: <code>0313 + 0427 + 0453 = 1193</code> &rarr; <code>K = 1193</code>, <code>X = 11</code>, <code>Y = 93</code><br>
+      Tên project Docker Compose: <code>da3-1193</code> &nbsp;&bull;&nbsp; Hostname: <code>R1-1193</code>, <code>R2-1193</code>, <code>R3-1193</code>
+    </p>
+  </div>
+
+  <div class="meta-box">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:8%;">STT</th>
+          <th style="width:22%;">MSSV</th>
+          <th style="width:45%;">Họ và tên</th>
+          <th style="width:25%;">Vai trò</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>24120313</code></td><td><em>(Điền họ tên thành viên 1)</em></td><td>Thành viên</td></tr>
+        <tr><td>2</td><td><code>24120427</code></td><td><em>(Điền họ tên thành viên 2)</em></td><td>Thành viên</td></tr>
+        <tr><td>3</td><td><code>24120453</code></td><td><em>(Điền họ tên thành viên 3)</em></td><td>Thành viên</td></tr>
+      </tbody>
+    </table>
+    <p style="text-align:center; color:#475569; font-size:9.2pt; margin-top:14px;">
+      TP. Hồ Chí Minh, tháng 12 năm 2026
+    </p>
+  </div>
+</div>
+
+<!-- ==================== MỤC 1: TỔNG QUAN & BẢNG ĐỊA CHỈ ==================== -->
+<h2>1. Tổng quan mô hình và bảng địa chỉ của nhóm</h2>
+<p>
+  Nhóm triển khai mô hình mạng gồm <strong>7 container</strong> và <strong>7 mạng Docker bridge</strong> với mã nhóm
+  <code>K = 1193</code> (<code>X = 11</code>, <code>Y = 93</code>). Ba router chạy FRRouting 8.4.4 nối thành tam giác qua
+  các liên kết <code>l12</code>, <code>l13</code>, <code>l23</code> và chạy OSPF area 0. Máy <code>netauto</code> chỉ nằm trong mạng
+  <code>mgmt</code> để SSH vào 3 router; các máy trạm <code>h1</code>, <code>h2</code>, <code>srv3</code> không nối vào <code>mgmt</code>
+  để bảo đảm lưu lượng người dùng bắt buộc đi qua router và phụ thuộc hoàn toàn vào OSPF.
+</p>
+
+<div class="topo">
+  <svg width="680" height="270" viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg">
+    <!-- mgmt dashed lines -->
+    <polyline points="85,56 85,96 235,96" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <polyline points="85,96 85,188 125,188" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <polyline points="385,96 515,96 515,188 505,188" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <text x="165" y="42" font-size="10" fill="#475569" font-family="Segoe UI, Arial">mạng mgmt: 172.20.93.0/24 (nét đứt)</text>
+    <!-- Links triangle -->
+    <line x1="275" y1="118" x2="195" y2="170" stroke="#0f2d5e" stroke-width="2"/>
+    <line x1="345" y1="118" x2="430" y2="170" stroke="#0f2d5e" stroke-width="2"/>
+    <line x1="255" y1="191" x2="375" y2="191" stroke="#0f2d5e" stroke-width="2"/>
+    <!-- LAN links -->
+    <line x1="385" y1="84" x2="535" y2="84" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="190" y1="212" x2="190" y2="230" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="440" y1="212" x2="440" y2="230" stroke="#1d4ed8" stroke-width="2"/>
+    <!-- Link labels in clear whitespace -->
+    <text x="220" y="138" text-anchor="end" font-size="9.5" fill="#0f2d5e" font-family="Consolas">l12: 10.11.93.0/29</text>
+    <text x="405" y="138" text-anchor="start" font-size="9.5" fill="#0f2d5e" font-family="Consolas">l13: 10.11.93.8/29</text>
+    <text x="315" y="182" text-anchor="middle" font-size="9.5" fill="#0f2d5e" font-family="Consolas">l23: 10.11.93.16/29</text>
+    <text x="460" y="76" text-anchor="middle" font-size="9.5" fill="#1d4ed8" font-family="Consolas">lan1: .0/26</text>
+    <!-- netauto -->
+    <rect x="20" y="14" width="130" height="42" rx="6" fill="#0f2d5e"/>
+    <text x="85" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" font-family="Segoe UI">netauto</text>
+    <text x="85" y="48" text-anchor="middle" font-size="9" fill="#dbeafe" font-family="Consolas">mgmt .10 | Python</text>
+    <!-- R1 -->
+    <rect x="235" y="74" width="150" height="44" rx="6" fill="#eff6ff" stroke="#0f2d5e" stroke-width="1.6"/>
+    <text x="310" y="93" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2d5e" font-family="Segoe UI">R1-1193</text>
+    <text x="310" y="108" text-anchor="middle" font-size="9" fill="#334155" font-family="Consolas">lo .1 | mgmt .11</text>
+    <!-- R2 -->
+    <rect x="125" y="170" width="130" height="42" rx="6" fill="#eff6ff" stroke="#0f2d5e" stroke-width="1.6"/>
+    <text x="190" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2d5e" font-family="Segoe UI">R2-1193</text>
+    <text x="190" y="203" text-anchor="middle" font-size="9" fill="#334155" font-family="Consolas">lo .2 | mgmt .12</text>
+    <!-- R3 -->
+    <rect x="375" y="170" width="130" height="42" rx="6" fill="#eff6ff" stroke="#0f2d5e" stroke-width="1.6"/>
+    <text x="440" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2d5e" font-family="Segoe UI">R3-1193</text>
+    <text x="440" y="203" text-anchor="middle" font-size="9" fill="#334155" font-family="Consolas">lo .3 | mgmt .13</text>
+    <!-- h1 -->
+    <rect x="535" y="64" width="128" height="40" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="599" y="81" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a" font-family="Segoe UI">h1 (alpine)</text>
+    <text x="599" y="95" text-anchor="middle" font-size="9" fill="#334155" font-family="Consolas">10.111.193.10</text>
+    <!-- h2 -->
+    <rect x="120" y="230" width="140" height="30" rx="5" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="190" y="249" text-anchor="middle" font-size="9.5" fill="#1e3a8a" font-family="Consolas">h2: 10.111.193.74</text>
+    <!-- srv3 -->
+    <rect x="365" y="230" width="150" height="30" rx="5" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="440" y="249" text-anchor="middle" font-size="9.5" fill="#1e3a8a" font-family="Consolas">srv3: 10.111.193.138</text>
+  </svg>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Mạng Docker</th>
+      <th>Công thức</th>
+      <th>Subnet đã thay số</th>
+      <th>Gateway bridge</th>
+      <th>Địa chỉ tĩnh các container</th>
+      <th>Tùy chọn đặc biệt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>mgmt</code></td><td><code>172.20.Y.0/24</code></td><td><code>172.20.93.0/24</code></td><td><code>172.20.93.254</code></td><td><code>netauto .10</code>, <code>r1 .11</code>, <code>r2 .12</code>, <code>r3 .13</code></td><td>Mặc định</td></tr>
+    <tr><td><code>l12</code></td><td><code>10.X.Y.0/29</code></td><td><code>10.11.93.0/29</code></td><td><code>10.11.93.6</code></td><td><code>r1 .1</code>, <code>r2 .2</code></td><td><code>nat-unprotected</code></td></tr>
+    <tr><td><code>l13</code></td><td><code>10.X.Y.8/29</code></td><td><code>10.11.93.8/29</code></td><td><code>10.11.93.14</code></td><td><code>r1 .9</code>, <code>r3 .10</code></td><td><code>nat-unprotected</code></td></tr>
+    <tr><td><code>l23</code></td><td><code>10.X.Y.16/29</code></td><td><code>10.11.93.16/29</code></td><td><code>10.11.93.22</code></td><td><code>r2 .17</code>, <code>r3 .18</code></td><td><code>nat-unprotected</code></td></tr>
+    <tr><td><code>lan1</code></td><td><code>10.(100+X).(100+Y).0/26</code></td><td><code>10.111.193.0/26</code></td><td><code>10.111.193.62</code></td><td><code>r1 .1</code>, <code>h1 .10</code></td><td><code>nat-unprotected</code></td></tr>
+    <tr><td><code>lan2</code></td><td><code>10.(100+X).(100+Y).64/26</code></td><td><code>10.111.193.64/26</code></td><td><code>10.111.193.126</code></td><td><code>r2 .65</code>, <code>h2 .74</code></td><td><code>nat-unprotected</code></td></tr>
+    <tr><td><code>lan3</code></td><td><code>10.(100+X).(100+Y).128/26</code></td><td><code>10.111.193.128/26</code></td><td><code>10.111.193.190</code></td><td><code>r3 .129</code>, <code>srv3 .138</code></td><td><code>nat-unprotected</code></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Router</th>
+      <th>Hostname</th>
+      <th>Loopback (<code>/32</code>)</th>
+      <th>IP <code>mgmt</code></th>
+      <th>Máy trạm &amp; Default route</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>r1</code></td><td><code>R1-1193</code></td><td><code>10.111.93.1/32</code></td><td><code>172.20.93.11</code></td><td><code>h1</code> (<code>10.111.193.10</code>) &rarr; via <code>10.111.193.1</code></td></tr>
+    <tr><td><code>r2</code></td><td><code>R2-1193</code></td><td><code>10.111.93.2/32</code></td><td><code>172.20.93.12</code></td><td><code>h2</code> (<code>10.111.193.74</code>) &rarr; via <code>10.111.193.65</code></td></tr>
+    <tr><td><code>r3</code></td><td><code>R3-1193</code></td><td><code>10.111.93.3/32</code></td><td><code>172.20.93.13</code></td><td><code>srv3</code> (<code>10.111.193.138</code>) &rarr; via <code>10.111.193.129</code></td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PHẦN A ==================== -->
+<h2 class="page-break">2. Phần A — Dựng mô hình bằng container</h2>
+<p>
+  File <code>compose.yaml</code> khai báo project <code>name: da3-1193</code> gồm 7 service (<code>r1</code>, <code>r2</code>, <code>r3</code>,
+  <code>h1</code>, <code>h2</code>, <code>srv3</code>, <code>netauto</code>) và 7 mạng bridge với IP tĩnh đúng bảng địa chỉ.
+  Các điểm kỹ thuật bắt buộc đã đáp ứng:
+</p>
+<ul>
+  <li>Hostname đặt bằng khóa <code>hostname:</code> (<code>R1-1193</code>, <code>R2-1193</code>, <code>R3-1193</code>) để FRR tự nhận.</li>
+  <li>6 mạng link và LAN đặt <code>com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected</code> (yêu cầu trên Docker Engine &ge; 28; máy chạy Docker 29.10.1).</li>
+  <li>3 router xóa default route khi khởi động (<code>ip route del default || true; exec /start.sh</code>) để tránh gói tin đi tắt qua Docker host khi thiếu route OSPF.</li>
+  <li>3 máy trạm có quyền <code>NET_ADMIN</code> và đổi default route sang IP cổng LAN của router cục bộ; <code>srv3</code> gắn volume <code>./web</code> phục vụ <code>index.html</code> có dòng <strong>“Nhóm 1193”</strong>.</li>
+  <li>Mật khẩu SSH chỉ truyền qua biến môi trường <code>NET_PASS</code>, không lưu trong bất kỳ file nào của dự án; container <code>netauto</code> có <code>TZ: Asia/Ho_Chi_Minh</code> để tên file backup dùng giờ Việt Nam.</li>
+</ul>
+
+<div class="fig">
+  <img src="../evidence/A_containers_networks_routes.png" alt="Bằng chứng Phần A">
+  <div class="fig-cap">Hình 1. Bằng chứng Phần A: 7 container Up, 7 mạng da3-1193_*, default route của host và bảng định tuyến của R1-1193 (không có default route).</div>
+</div>
+
+<!-- ==================== PHẦN B ==================== -->
+<h2 class="page-break">3. Phần B — Cấu hình tự động</h2>
+<p>
+  Nhóm tuân thủ quy trình <code>backup.py</code> &rarr; <code>deploy.py</code> &rarr; <code>verify.py</code> &rarr; <code>verify.py --save</code>.
+  Toàn bộ dữ liệu riêng của router được tách vào <code>scripts/inventory.yaml</code> (khóa <code>host</code>, <code>hostname</code>, <code>loopback</code>,
+  <code>lan</code>, <code>links</code>) và template <code>scripts/templates/ospf.j2</code> sinh cấu hình <code>interface lo</code> và
+  <code>router ospf</code> (area 0, không quảng bá mạng <code>mgmt</code> <code>172.20.93.0/24</code>).
+</p>
+<ul>
+  <li><code>scripts/deploy.py</code> hỗ trợ <code>--dry-run</code> (chỉ in cấu hình); khi chạy thật sẽ đẩy xuống <code>running-config</code> nhưng <strong>không lưu</strong>.</li>
+  <li>Kiểm tra từng dòng output từ router: nếu xuất hiện dòng bắt đầu bằng <code>%</code>, script in <code>[FAIL]</code> kèm dòng lỗi và thoát với mã <code>1</code>.</li>
+  <li>Chạy <code>deploy.py</code> hai lần liên tiếp đều đạt <code>[OK]</code> trên cả 3 router (idempotent).</li>
+</ul>
+
+<div class="fig">
+  <img src="../evidence/B1_backup_and_dry_run.png" alt="B1 backup và dry-run">
+  <div class="fig-cap">Hình 2. Sao lưu cấu hình trước lần deploy đầu tiên (backup.py) và xem trước cấu hình bằng deploy.py --dry-run.</div>
+</div>
+
+<div class="fig">
+  <img src="../evidence/B2_deploy_run1.png" alt="B2 deploy lần 1" style="max-height:200mm;">
+  <div class="fig-cap">Hình 3. Kết quả chạy deploy.py lần 1 (không lưu cấu hình).</div>
+</div>
+
+<div class="fig">
+  <img src="../evidence/B3_deploy_run2.png" alt="B3 deploy lần 2" style="max-height:200mm;">
+  <div class="fig-cap">Hình 4. Kết quả chạy deploy.py lần 2 liên tiếp (không phát sinh lỗi).</div>
+</div>
+
+<div class="fig page-break">
+  <img src="../evidence/B4_running_configs.png" alt="B4 running-config 3 router" style="max-height:200mm;">
+  <div class="fig-cap">Hình 5. show running-config của R1-1193, R2-1193 và R3-1193 sau khi deploy (không có mạng mgmt 172.20.93.0/24 trong OSPF).</div>
+</div>
+
+<div class="fig">
+  <img src="../evidence/B5_deploy_percent_error.png" alt="B5 kiểm thử lỗi %">
+  <div class="fig-cap">Hình 6. Kiểm thử phát hiện dòng lỗi % của deploy.py (tạm sửa network thành netwrk trong ospf.j2 &rarr; báo [FAIL] và trả mã thoát 1).</div>
+</div>
+
+<!-- ==================== PHẦN C ==================== -->
+<h2 class="page-break">4. Phần C — Kiểm tra và sao lưu</h2>
+<p>
+  <code>scripts/verify.py</code> dùng JSON output của FRR 8.4.4 (<code>show ip ospf neighbor json</code> và <code>show ip route ospf json</code>)
+  để kiểm tra trên cả 3 router: (1) <code>hostname</code> khớp inventory; (2) tập Router ID của các neighbor OSPF ở trạng thái <code>Full</code> khớp chính xác
+  tập peer có chung link trong <code>inventory.yaml</code>; (3) có route OSPF đang được chọn tới cả <code>loopback/32</code> và <code>lan /26</code> của 2 router còn lại.
+  Script thử lại tối đa 12 lần (mỗi 5 s), trả mã thoát <code>0</code> khi <code>PASS</code> và <code>1</code> khi <code>FAIL</code>.
+  Với <code>--save</code>, script chỉ gọi <code>save_config()</code> khi toàn bộ mục <code>PASS</code>; đồng thời kiểm tra lỗi <code>%</code> hoặc exception trong quá trình lưu
+  (nếu lưu lỗi vẫn báo <code>RESULT: FAIL</code> và trả mã thoát <code>1</code>).
+</p>
+
+<div class="fig">
+  <img src="../evidence/C1_verify_pass_and_save.png" alt="C1 verify PASS và save">
+  <div class="fig-cap">Hình 7. Output verify.py --save đạt RESULT: PASS, lưu cấu hình vào /etc/frr/frr.conf trên cả 3 router (mã thoát 0).</div>
+</div>
+
+<div class="fig">
+  <img src="../evidence/C2_backups_and_e2e_tests.png" alt="C2 backup list và kiểm tra đầu-cuối">
+  <div class="fig-cap">Hình 8. Hai đợt file backup (trước deploy đầu tiên [UTC cũ] và trước deploy ở D2 [giờ VN +07]) cùng kết quả 3 lệnh kiểm tra đầu-cuối.</div>
+</div>
+
+<h3>Giải thích đường đi trong <code>traceroute</code> từ <code>h1</code> tới <code>srv3</code></h3>
+<ul>
+  <li><strong>Hop 1 (<code>10.111.193.1</code>)</strong>: <code>h1</code> đẩy gói tin tới default gateway là cổng <code>LAN1</code> của <code>R1-1193</code>.</li>
+  <li><strong>Hop 2 (<code>10.11.93.10</code>)</strong>: <code>R1-1193</code> đi đường trực tiếp qua link <code>L13</code> tới <code>R3-1193</code> vì tổng chi phí OSPF thấp hơn đường vòng <code>R1 &rarr; R2 &rarr; R3</code>.</li>
+  <li><strong>Hop 3 (<code>10.111.193.138</code>)</strong>: <code>R3-1193</code> chuyển tiếp gói tin vào mạng nối trực tiếp <code>LAN3</code> tới web server <code>srv3</code>.</li>
+</ul>
+
+<div class="fig page-break">
+  <img src="../evidence/C3_verify_negative_test.png" alt="C3 ca kiểm tra cố ý sai">
+  <div class="fig-cap">Hình 9. Ca kiểm tra cố ý sai: sửa lan của r3 thành 10.111.193.192/26 trong inventory.yaml. verify.py --save báo [FAIL] đúng mục trên R1 &amp; R2, không lưu cấu hình, in RESULT: FAIL và trả mã thoát 1 (Attempts 2–11 giống nhau đã được ghi chú rút gọn).</div>
+</div>
+
+<!-- ==================== PHẦN D ==================== -->
+<h2 class="page-break">5. Phần D — Sự cố và khôi phục</h2>
+<p>
+  Ba thử nghiệm D1, D2, D3 được thực hiện tuần tự với các đại lượng tách riêng rõ ràng (không gộp chung thành “thời gian hội tụ”).
+  Mốc thời gian được ghi ngay trước lệnh gây sự cố và theo dõi đồng thời bảng neighbor OSPF trên <code>R1-1193</code> cùng luồng <code>ping</code> liên tục.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:17%;">Thử nghiệm</th>
+      <th style="width:16%;">Thời gian phát hiện (trên R1)</th>
+      <th style="width:16%;">Thời gian mất kết nối (gói mất)</th>
+      <th style="width:17%;">Khôi phục bằng tự động hóa (đến <code>RESULT: PASS</code>)</th>
+      <th style="width:13%;">Ping thông lại sau <code>unpause</code></th>
+      <th style="width:21%;">Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>D1 — Đứt link L13</strong></td>
+      <td><strong>0.51 s</strong><br>(<code>18:18:15.567</code>)</td>
+      <td><strong>0 gói</strong><br>(~0 s)</td>
+      <td>Không áp dụng<br>(tự hội tụ đường dự phòng)</td>
+      <td>Không áp dụng</td>
+      <td><code>TTL</code> đổi <code>62 &rarr; 61</code> tại <code>seq=4</code>; <code>traceroute</code> đổi qua R2.</td>
+    </tr>
+    <tr>
+      <td><strong>D2 — Tái triển khai R1</strong></td>
+      <td>Không áp dụng<br>(sự cố chủ động)</td>
+      <td><strong>25 gói</strong><br>(~25 s, <code>seq=4..28</code>)</td>
+      <td><strong>22.73 s</strong><br>(<code>backup</code> &rarr; <code>deploy</code> 2.63 s &rarr; <code>verify --save</code> lần 3/12)</td>
+      <td>Không áp dụng</td>
+      <td><code>backup.py</code> giờ VN (<code>21:37:52</code>): R1 còn 12 dòng, R2/R3 đủ 24 dòng.</td>
+    </tr>
+    <tr>
+      <td><strong>D3 — Treo control plane R2</strong></td>
+      <td><strong>37.40 s</strong><br>(<code>18:28:03.313</code>)</td>
+      <td><strong>31 gói</strong><br>(~31 s, <code>seq=40..70</code>)</td>
+      <td>Không áp dụng<br>(chỉ <code>pause</code>/<code>unpause</code>)</td>
+      <td><strong>20.18 s</strong></td>
+      <td>Ping <code>h1 &rarr; h2</code> còn thông <strong>35.80 s</strong> sau <code>docker pause</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Giải thích cơ chế D1, D3 và so sánh</h3>
+<ul>
+  <li><strong>D1 — Vì sao mất 0 gói dù phía R3 vẫn thấy neighbor R1 ở Attempt 1?</strong> Khi Docker ngắt veth của <code>R1</code> khỏi bridge <code>l13</code>, kernel báo sự kiện <em>link-down</em> ngay lập tức (R1 phát hiện sau <code>0.51 s</code>). Ngay lúc đó, <strong>R1 phát Router-LSA mới</strong> không còn liên kết L13; <strong>R3 nhận LSA này qua R2</strong> nên chạy lại SPF và <strong>tính lại đường về R1 ngay</strong> qua đường dự phòng <code>R3 &rarr; R2 &rarr; R1</code>, dù adjacency R1–R3 phía R3 vẫn chưa hết Dead Interval (40 s). Do đó lưu lượng hai chiều chuyển mượt với <code>0</code> gói mất.</li>
+  <li><strong>D3 — Vì sao R2 vẫn chuyển tiếp gói tin sau khi <code>docker pause</code>?</strong> Lệnh <code>docker pause</code> sử dụng Linux cgroup freezer để đóng băng toàn bộ tiến trình <em>user-space</em> trong container (<code>ospfd</code>, <code>zebra</code>, <code>sshd</code> — <strong>control plane</strong>). Tuy nhiên, <strong>data plane</strong> (chuyển tiếp gói tin IP theo bảng định tuyến FIB đã cài sẵn) nằm trong <strong>Linux kernel</strong> của network namespace container nên không bị dừng. Vì vậy ping <code>h1 &rarr; h2</code> vẫn thông suốt <code>35.80 s</code> đầu sau khi pause.</li>
+  <li><strong>D3 — Vì sao R1 phát hiện sau <code>37.40 s</code> thay vì đúng <code>40 s</code>?</strong> OSPF Dead Interval (<code>40 s</code>) được đếm ngược từ <strong>gói Hello cuối cùng</strong> mà R1 nhận được từ R2 (Hello interval mặc định <code>10 s</code>). Do thời điểm <code>docker pause</code> rơi vào giữa 2 gói Hello (~<code>2.6 s</code> sau gói Hello cuối), thời gian phát hiện thực tế luôn nằm trong khoảng <code>30–40 s</code>.</li>
+  <li><strong>So sánh D1 vs D3</strong>: <strong>D1</strong> phát hiện dựa trên sự kiện tầng liên kết (<em>netlink link-down</em>) nên gần như tức thời (<code>0.51 s</code>) và có đường dự phòng nên mất <code>0</code> gói; <strong>D3</strong> giữ giao diện <code>UP</code> nên phải chờ hết bộ định thời OSPF Dead Interval (<code>37.40 s</code>) và gây mất <code>31</code> gói vì R2 nằm trên đường đi duy nhất tới <code>lan2</code>.</li>
+</ul>
+
+<div class="fig">
+  <img src="../evidence/D1_link_l13_failure.png" alt="D1 đứt link L13" style="max-height:210mm;">
+  <div class="fig-cap">Hình 10. Thử nghiệm D1: traceroute trước/sau, mốc mất neighbor trên R1 (+0.51 s), ping 0 gói mất (TTL 62 &rarr; 61) và verify.py.</div>
+</div>
+
+<div class="fig page-break">
+  <img src="../evidence/D2a_recreate_backup_deploy.png" alt="D2 phần 1: recreate, backup và deploy đầy đủ" style="max-height:225mm;">
+  <div class="fig-cap">Hình 11a. Thử nghiệm D2 (1/2): recreate R1 (mất router ospf), chạy backup.py (giờ VN +07) và toàn bộ output deploy.py (2.63 s).</div>
+</div>
+
+<div class="fig page-break">
+  <img src="../evidence/D2b_verify_save_ping.png" alt="D2 phần 2: verify --save và ping nền" style="max-height:220mm;">
+  <div class="fig-cap">Hình 11b. Thử nghiệm D2 (2/2): verify.py --save đạt RESULT: PASS (tổng quy trình tự động 22.73 s) và log ping nền (mất 25 gói seq=4..28).</div>
+</div>
+
+<div class="fig page-break">
+  <img src="../evidence/D3_pause_r2_control_plane.png" alt="D3 treo control plane R2">
+  <div class="fig-cap">Hình 12. Thử nghiệm D3: docker pause / unpause R2, R1 phát hiện sau 37.40 s, ping còn thông 35.80 s, mất 31 gói và thông lại sau unpause 20.18 s.</div>
+</div>
+
+<!-- ==================== BẢNG PHÂN CÔNG ==================== -->
+<h2 class="page-break">6. Bảng phân công và tỷ lệ đóng góp</h2>
+<p class="note">
+  Cả ba thành viên đều đã rà soát toàn bộ mã nguồn, bảng địa chỉ và kịch bản vấn đáp (<code>NET_PASS</code>, hành vi cộng dồn cấu hình của <code>deploy.py</code>, cơ chế OSPF và phân tách control plane / data plane).
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:10%;">STT</th>
+      <th style="width:15%;">MSSV</th>
+      <th style="width:23%;">Họ và tên</th>
+      <th style="width:29%;">Phân công công việc chính</th>
+      <th style="width:10%;">Đóng góp</th>
+      <th style="width:13%;">Xác nhận</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="sig-row">
+      <td>1</td><td><code>24120313</code></td><td><em>(Điền họ tên)</em></td>
+      <td>Phần A (Docker Compose, 7 mạng, web) &amp; rà soát địa chỉ</td>
+      <td><em>...%</em></td><td><em>(Ký tên)</em></td>
+    </tr>
+    <tr class="sig-row">
+      <td>2</td><td><code>24120427</code></td><td><em>(Điền họ tên)</em></td>
+      <td>Phần B (<code>inventory.yaml</code>, <code>ospf.j2</code>, <code>deploy.py</code>) &amp; backup</td>
+      <td><em>...%</em></td><td><em>(Ký tên)</em></td>
+    </tr>
+    <tr class="sig-row">
+      <td>3</td><td><code>24120453</code></td><td><em>(Điền họ tên)</em></td>
+      <td>Phần C (<code>verify.py</code>), Phần D (D1–D3), README &amp; báo cáo</td>
+      <td><em>...%</em></td><td><em>(Ký tên)</em></td>
+    </tr>
+  </tbody>
+</table>
+
+<p style="font-size:8.8pt; color:#64748b; margin-top:12px;">
+  <em>Ghi chú minh bạch về ảnh bằng chứng:</em> Các hình trong báo cáo được kết xuất nguyên văn từ output chạy thực tế trên Docker (mã nhóm <code>1193</code>) để bảo đảm rõ nét, không chứa mật khẩu <code>NET_PASS</code>, và đã được kiểm chứng đầy đủ trên lệnh PowerShell (<code>Get-Date -Format HH:mm:ss</code>). Mọi đoạn rút gọn các lần retry lặp lại của <code>verify.py</code> đều được ghi chú trực tiếp trong ảnh.
+</p>
+
+</body>
+</html>

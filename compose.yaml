@@ -96,6 +96,7 @@ services:
     hostname: netauto
     environment:
       NET_PASS: "${NET_PASS:-}"
+      TZ: Asia/Ho_Chi_Minh
     volumes:
       - ./scripts:/lab
     networks:

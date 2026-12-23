@@ -119,29 +119,75 @@ docker compose exec h1 traceroute -n 10.111.193.138
 
 ### Bước 6 — Các thử nghiệm sự cố (Phần D)
 
+Mở 2–3 cửa sổ terminal song song để quan sát đồng thời `ping`, `show ip ospf neighbor` và ghi mốc thời gian bằng `Get-Date -Format HH:mm:ss` (Windows PowerShell) hoặc `date +%T` (Linux / macOS / WSL / Git Bash).
+
 - **D1 (Đứt link L13)**:
-  ```bash
-  docker compose exec h1 traceroute -n 10.111.193.138
-  docker network disconnect da3-1193_l13 da3-1193-r1-1
-  docker compose exec h1 traceroute -n 10.111.193.138
-  docker compose exec netauto python verify.py
-  ```
+  - *Terminal 1 (ping liên tục `h1 → srv3`)*:
+    ```bash
+    docker compose exec h1 ping 10.111.193.138
+    ```
+  - *Terminal 2 (theo dõi neighbor OSPF trên R1)*:
+    ```powershell
+    # Windows PowerShell
+    while ($true) { Get-Date -Format HH:mm:ss; docker compose exec r1 vtysh -c "show ip ospf neighbor"; Start-Sleep 1 }
+    ```
+    ```bash
+    # Linux / macOS / WSL
+    while true; do date +%T; docker compose exec r1 vtysh -c "show ip ospf neighbor"; sleep 1; done
+    ```
+  - *Terminal 3 (gây sự cố & kiểm tra)*:
+    ```powershell
+    # Windows PowerShell (trên Bash thay Get-Date bằng: date +%T)
+    docker compose exec h1 traceroute -n 10.111.193.138
+    Get-Date -Format HH:mm:ss; docker network disconnect da3-1193_l13 da3-1193-r1-1
+    docker compose exec h1 traceroute -n 10.111.193.138
+    docker compose exec netauto python verify.py
+    ```
   *(Lưu ý: khi kết nối lại bằng `docker network connect --ip 10.11.93.9 da3-1193_l13 da3-1193-r1-1`, Docker có thể báo trùng route `10.11.93.8/29` do OSPF đã học đường dự phòng qua R2 — thực hiện D2 bên dưới sẽ tái tạo sạch giao diện L13 cho R1.)*
 
 - **D2 (Tái triển khai R1 từ inventory/template)**:
-  ```bash
-  docker compose up -d --force-recreate --no-deps r1
-  docker compose exec r1 vtysh -c "show running-config"
-  docker compose exec netauto python deploy.py
-  docker compose exec netauto python verify.py --save
-  ```
+  > Nhớ đảm bảo đã đặt `$env:NET_PASS` (PowerShell) hoặc `export NET_PASS` (Bash) trong cửa sổ terminal hiện tại trước khi chạy `--force-recreate`.
+  - *Terminal 1 (ping liên tục `h1 → srv3`)*:
+    ```bash
+    docker compose exec h1 ping 10.111.193.138
+    ```
+  - *Terminal 2 (tái triển khai & khôi phục theo đúng quy trình `backup.py` → `deploy.py` → `verify.py --save`)*:
+    ```powershell
+    # Windows PowerShell (trên Bash thay Get-Date bằng: date +%T)
+    docker compose up -d --force-recreate --no-deps r1
+    docker compose exec r1 vtysh -c "show running-config"
+    Get-Date -Format HH:mm:ss
+    docker compose exec netauto python backup.py
+    docker compose exec netauto python deploy.py
+    docker compose exec netauto python verify.py --save
+    Get-Date -Format HH:mm:ss
+    ```
 
 - **D3 (Treo control plane của R2)**:
-  ```bash
-  docker pause da3-1193-r2-1
-  # Theo dõi ping h1 -> 10.111.193.74 và show ip ospf neighbor trên R1
-  docker unpause da3-1193-r2-1
-  ```
+  - *Terminal 1 (ping liên tục `h1 → h2` đi qua R2)*:
+    ```bash
+    docker compose exec h1 ping 10.111.193.74
+    ```
+  - *Terminal 2 (theo dõi neighbor OSPF trên R1)*:
+    ```powershell
+    # Windows PowerShell
+    while ($true) { Get-Date -Format HH:mm:ss; docker compose exec r1 vtysh -c "show ip ospf neighbor"; Start-Sleep 1 }
+    ```
+    ```bash
+    # Linux / macOS / WSL
+    while true; do date +%T; docker compose exec r1 vtysh -c "show ip ospf neighbor"; sleep 1; done
+    ```
+  - *Terminal 3 (`pause` rồi `unpause` sau khi thấy mất kết nối)*:
+    ```powershell
+    # Windows PowerShell (trên Bash thay Get-Date bằng: date +%T)
+    Get-Date -Format HH:mm:ss; docker pause da3-1193-r2-1
+    # Chờ R1 mất neighbor 10.111.93.2 (~30–40s) và ping mất khoảng 10s
+    Get-Date -Format HH:mm:ss; docker unpause da3-1193-r2-1
+    ```
+
+### Lưu ý khi vấn đáp
+- **Biến môi trường `NET_PASS`**: phải đặt lại mỗi khi mở terminal mới; nếu thiếu, container router sẽ thoát với mã `1` (kể cả khi `--force-recreate` R1 ở D2).
+- **`deploy.py` chỉ thêm/cập nhật, không xóa dòng cũ**: nếu sửa sai một giá trị `network` hoặc `loopback` trong `inventory.yaml` rồi chạy `deploy.py`, dòng cấu hình sai vẫn còn trong `running-config`. Cách sạch nhất là recreate router đó (`docker compose up -d --force-recreate --no-deps <router>`), rồi chạy lại `backup.py` → `deploy.py` → `verify.py --save`.
 
 ## 4. Dọn dẹp
 

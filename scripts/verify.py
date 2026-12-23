@@ -121,10 +121,28 @@ def check_once(routers, expected_peers):
 
 
 def save_all(routers):
+    all_saved = True
     for name, info in routers.items():
         hostname = info["hostname"]
-        with ConnectHandler(**connection(info)) as conn:
-            out = conn.save_config()
+        try:
+            with ConnectHandler(**connection(info)) as conn:
+                out = conn.save_config()
+        except Exception as exc:
+            print(f"[FAIL] {hostname} ({name}): save failed ({exc})")
+            all_saved = False
+            continue
+
+        error_lines = [
+            line.strip()
+            for line in out.splitlines()
+            if line.strip().startswith("%")
+        ]
+        if error_lines:
+            for err in error_lines:
+                print(f"[FAIL] {hostname} ({name}): save error: {err}")
+            all_saved = False
+            continue
+
         msg_lines = [
             line.strip()
             for line in out.splitlines()
@@ -132,6 +150,7 @@ def save_all(routers):
         ]
         summary = " | ".join(msg_lines[-2:]) if msg_lines else "done"
         print(f"[SAVE] {hostname} ({name}): {summary}")
+    return all_saved
 
 
 def main():
@@ -155,7 +174,10 @@ def main():
 
     if passed:
         if args.save:
-            save_all(routers)
+            if not save_all(routers):
+                print("\n[INFO] Verification passed, but saving configuration FAILED.")
+                print("\nRESULT: FAIL")
+                sys.exit(1)
         print("\nRESULT: PASS")
         sys.exit(0)
 
