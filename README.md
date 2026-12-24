@@ -1,7 +1,7 @@
 # Đồ án 3: Tự động hóa mạng trên nền container — CSC11004
 
 - **Mã nhóm**: `K = 1193` (`X = 11`, `Y = 93`)
-- **Thành viên (MSSV)**: `24120313`, `24120427`, `24120453`
+- **Thành viên**: Trần Kiến Hòa (`24120313`), Võ Trúc Quỳnh (`24120427`), Trần Hồng Thiên (`24120453`)
 - **Tổng 4 chữ số cuối MSSV**: `0313 + 0427 + 0453 = 1193`
 - **Tên project Docker Compose**: `da3-1193`
 - **Hostname các router**: `R1-1193`, `R2-1193`, `R3-1193`
@@ -209,5 +209,5 @@ docker compose down
 Sau khi đã commit bản cuối, chạy lệnh sau. `git archive` chỉ lấy file được Git theo dõi nên file zip không có `.git` và `__pycache__`:
 
 ```bash
-git archive --format=zip -o DA3-1193-24120313-24120427-24120453.zip HEAD
+git archive --format=zip --prefix=da3-1193/ -o DA3-1193-24120313-24120427-24120453.zip HEAD
 ```
