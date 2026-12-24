@@ -26,6 +26,25 @@ def expected_neighbors(routers):
     return peers
 
 
+def inventory_link_errors(routers):
+    """A link joins exactly two routers, so its subnet must appear in exactly two of them."""
+    owners = {}
+    for name, info in routers.items():
+        for link in info.get("links", []):
+            owners.setdefault(link, []).append(name)
+    return [
+        f"link {link} is listed on {len(names)} router(s): {', '.join(names)} (expected 2)"
+        for link, names in owners.items()
+        if len(names) != 2
+    ]
+
+
+def missing_ospf_links(running_cfg, links):
+    """Inventory links that have no 'network <link> area 0' line on the router."""
+    configured = {line.strip() for line in running_cfg.splitlines()}
+    return [link for link in links if f"network {link} area 0" not in configured]
+
+
 def extract_hostname(running_cfg):
     for line in running_cfg.splitlines():
         stripped = line.strip()
@@ -55,6 +74,10 @@ def check_once(routers, expected_peers):
     all_ok = True
     lines = []
 
+    for error in inventory_link_errors(routers):
+        all_ok = False
+        lines.append(f"[FAIL] inventory.yaml: {error}")
+
     for name, info in routers.items():
         hostname = info["hostname"]
         try:
@@ -74,6 +97,10 @@ def check_once(routers, expected_peers):
         lines.append(
             f"[{status}] {hostname}: hostname is '{actual_host}' (expected '{hostname}')"
         )
+
+        for link in missing_ospf_links(running_cfg, info.get("links", [])):
+            all_ok = False
+            lines.append(f"[FAIL] {hostname}: OSPF is not configured on inventory link {link}")
 
         try:
             actual_full = extract_full_neighbors(neighbor_json)

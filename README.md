@@ -24,7 +24,7 @@ da3-1193/
 │   ├── deploy.py               # Sinh & đẩy cấu hình (không lưu), hỗ trợ --dry-run & bắt lỗi %
 │   ├── verify.py               # Kiểm tra hostname, OSPF Full neighbors (theo ID), route OSPF, hỗ trợ --save
 │   └── backups/                # Các bản sao lưu .cfg
-└── evidence/                   # Ảnh chụp bằng chứng Phần A–D và bảng tổng hợp số liệu
+└── evidence/                   # Ảnh chụp bằng chứng Phần A–D và bảng tổng hợp số liệu (parts/: ảnh cắt nhỏ dùng trong báo cáo)
 ```
 
 ## 2. Bảng địa chỉ của nhóm (`K = 1193`, `X = 11`, `Y = 93`)
@@ -47,7 +47,14 @@ da3-1193/
 
 > **Lưu ý bảo mật**: Mật khẩu tài khoản `netadmin` trên router **chỉ** truyền qua biến môi trường `NET_PASS`, không lưu trong bất kỳ file nào của dự án.
 
-## 3. Các lệnh dựng mô hình, cấu hình và kiểm tra từ đầu (theo đúng thứ tự)
+## 3. Yêu cầu môi trường
+
+- **Docker Engine 28 trở lên** và **Docker Compose v2** (nhóm chạy trên Docker 29.10.1). Kiểm tra bằng `docker version` và `docker compose version`.
+- Docker đang chạy và máy có Internet ở lần build đầu tiên (tải image và gói cài đặt).
+- Các dải `172.20.93.0/24`, `10.11.93.0/27`, `10.111.193.0/24` chưa bị mạng Docker khác sử dụng.
+- Mọi lệnh bên dưới chạy trong thư mục chứa `compose.yaml`.
+
+## 4. Các lệnh dựng mô hình, cấu hình và kiểm tra từ đầu (theo đúng thứ tự)
 
 ### Bước 1 — Đặt biến môi trường `NET_PASS` và dựng mô hình
 
@@ -186,11 +193,21 @@ Mở 2–3 cửa sổ terminal song song để quan sát đồng thời `ping`, 
     ```
 
 ### Lưu ý khi vấn đáp
+- **Mã thoát**: cả ba script trả mã khác `0` khi có lỗi. Nếu không kết nối được router, `deploy.py` in `[FAIL]` rồi dừng; `backup.py` in `[FAIL]` nhưng vẫn sao lưu các router còn lại.
+- **`verify.py` kiểm tra cả link trong inventory**: mỗi link phải có mặt ở đúng 2 router và phải có dòng `network <link> area 0` trên router. Khi mọi thứ đúng, script không in thêm dòng nào; khi sai, script in `[FAIL]` chỉ ra link bị sai.
 - **Biến môi trường `NET_PASS`**: phải đặt lại mỗi khi mở terminal mới; nếu thiếu, container router sẽ thoát với mã `1` (kể cả khi `--force-recreate` R1 ở D2).
 - **`deploy.py` chỉ thêm/cập nhật, không xóa dòng cũ**: nếu sửa sai một giá trị `network` hoặc `loopback` trong `inventory.yaml` rồi chạy `deploy.py`, dòng cấu hình sai vẫn còn trong `running-config`. Cách sạch nhất là recreate router đó (`docker compose up -d --force-recreate --no-deps <router>`), rồi chạy lại `backup.py` → `deploy.py` → `verify.py --save`.
 
-## 4. Dọn dẹp
+## 5. Dọn dẹp
 
 ```bash
 docker compose down
+```
+
+## 6. Đóng gói bài nộp
+
+Sau khi đã commit bản cuối, chạy lệnh sau. `git archive` chỉ lấy file được Git theo dõi nên file zip không có `.git` và `__pycache__`:
+
+```bash
+git archive --format=zip -o DA3-1193-24120313-24120427-24120453.zip HEAD
 ```

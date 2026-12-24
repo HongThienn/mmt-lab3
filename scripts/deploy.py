@@ -32,8 +32,14 @@ def main():
         if args.dry_run:
             continue
 
-        with ConnectHandler(**connection(info)) as conn:
-            output = conn.send_config_set(config.splitlines())
+        try:
+            with ConnectHandler(**connection(info)) as conn:
+                output = conn.send_config_set(config.splitlines())
+        except Exception as exc:
+            reason = str(exc).strip().splitlines()
+            print(f"[FAIL] {hostname} ({name}): cannot configure {info['host']} "
+                  f"({reason[0] if reason else type(exc).__name__})")
+            sys.exit(1)
 
         print(f"---------- {hostname} ({name}): router output ----------")
         print(output)

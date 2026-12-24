@@ -37,7 +37,7 @@ Lệnh: `docker compose exec h1 traceroute -n 10.111.193.138`
 
 | Thử nghiệm | Thời gian phát hiện (trên R1) | Thời gian mất kết nối (gói ping mất) | Khôi phục bằng tự động hóa (đến `RESULT: PASS`) | Ping thông lại sau `unpause` | Ghi chú quan sát |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **D1 — Đứt link L13** | **`0.51 s`** (`18:18:15.567`, mất neighbor `10.111.93.3`) | **`0` gói (~`0 s`)** | Không áp dụng (tự hội tụ đường dự phòng) | Không áp dụng | `TTL` đổi `62 → 61` tại `seq=4`; `traceroute` đổi từ 3 hop sang 4 hop (`R1 → R2 → R3 → srv3`). |
+| **D1 — Đứt link L13** | **`0.51 s`** (`18:18:15.567`, mất neighbor `10.111.93.3`; cận trên vì hỏi neighbor mỗi ~`0.8 s`) | **`0` gói (~`0 s`)** | Không áp dụng (tự hội tụ đường dự phòng) | Không áp dụng | `TTL` đổi `62 → 61` tại `seq=4`; `traceroute` đổi từ 3 hop sang 4 hop (`R1 → R2 → R3 → srv3`). |
 | **D2 — Tái triển khai R1** | Không áp dụng (sự cố chủ động: recreate container) | **`25` gói (~`25 s`)** (`seq=4..28`, `h1 → srv3`) | **`22.73 s`** (`backup.py` → `deploy.py`: `2.63 s` → `verify.py --save` đạt `RESULT: PASS` lần `3/12`) | Không áp dụng | Backup đợt 2 (`20261223-213752`, giờ VN): `R1` còn 12 dòng (mất `router ospf`), `R2`/`R3` đủ 24 dòng. |
 | **D3 — Treo control plane R2** | **`37.40 s`** (`18:28:03.313`, mất neighbor `10.111.93.2`) | **`31` gói (~`31 s`)** (`seq=40..70`, `h1 → h2`) | Không áp dụng (chỉ `pause`/`unpause`) | **`20.18 s`** | Ping `h1 → h2` **vẫn thông `35.80 s`** sau khi `docker pause` (`seq=0..39`). |
 
@@ -66,3 +66,6 @@ Lệnh: `docker compose exec h1 traceroute -n 10.111.193.138`
 - **`compose.yaml`**: thêm `TZ: Asia/Ho_Chi_Minh` cho container `netauto` để tên file backup dùng giờ Việt Nam (`+07`).
 - **`scripts/verify.py`**: bổ sung kiểm tra lỗi dòng `%` và exception trong `save_all()`; nếu lưu cấu hình thất bại thì in `[FAIL]`, `RESULT: FAIL` và trả mã thoát `1` (đã unit-test cả 3 nhánh: `%` error, exception, thành công).
 - **`README.md`**: bổ sung bước `backup.py` ở D2, bổ sung đầy đủ lệnh `ping` liên tục và theo dõi `show ip ospf neighbor` cho D1 và D3 (cả PowerShell lẫn Bash), kèm lưu ý vấn đáp về `NET_PASS` và hành vi cộng dồn cấu hình của `deploy.py`.
+- **`scripts/verify.py`** (24/12): báo `[FAIL]` khi một link trong inventory không nằm ở đúng 2 router hoặc chưa được cấu hình OSPF. Khi mạng đúng, output không đổi so với ảnh bằng chứng.
+- **`scripts/deploy.py`, `scripts/backup.py`** (24/12): không kết nối được router thì in `[FAIL]` và trả mã thoát `1` thay vì in traceback.
+- **`evidence/parts/`** (24/12): các ảnh dài được cắt thành nhiều phần để đọc được trong báo cáo; nội dung ảnh gốc giữ nguyên.
